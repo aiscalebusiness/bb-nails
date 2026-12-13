@@ -1,4 +1,4 @@
-# BB Nails
+# Nails by Bailey
 
 Static mobile-first site for Bailey's Gel-X nail service (Northern Beaches). No build step.
 
