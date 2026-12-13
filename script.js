@@ -1,7 +1,7 @@
 // ── Config ────────────────────────────────────────────────
 // Bailey's WhatsApp number: country code + number, digits only (e.g. 61412345678).
-// TODO: replace this placeholder before launch.
-const WHATSAPP_NUMBER = '447700900000';
+// Bailey's real number (0493 701 807).
+const WHATSAPP_NUMBER = '61493701807';
 
 const LOOKS = ['Pink confetti', 'Polka tips', 'Baby blue', 'Heart throb', 'Classic French', 'French + dots', 'Butter yellow', 'Choc & pink'];
 const FEATURES = [
