@@ -103,3 +103,16 @@ footer img{width:110px;height:auto;mix-blend-mode:multiply}
 .booking input.bad,.booking select.bad{border-color:#D32F2F}
 .booking .err{margin:0;color:#B3261E;font-size:14px;font-weight:600}
 .booking .btn{border:none;cursor:pointer;font-family:inherit}
+
+.share{padding:44px 20px 0}
+.share h2{font-family:'Grand Hotel',cursive;font-size:42px}
+.share .sub{font-size:15px;line-height:1.45;color:var(--muted);margin:6px 0 16px}
+.share-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sbtn{display:flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;padding:13px 10px;font:inherit;font-weight:600;font-size:15px;color:#fff;cursor:pointer}
+.sbtn svg{width:20px;height:20px;flex:0 0 20px}
+.sbtn:hover{color:#fff;filter:brightness(1.07)}
+.sbtn.wa{background:#25D366;color:#0B2E1A}.sbtn.wa:hover{color:#0B2E1A}
+.sbtn.fb{background:#1877F2}
+.sbtn.ig{background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF)}
+.sbtn.x{background:#111}
+.share-note{margin:12px 4px 0;font-size:14px;font-weight:600;color:var(--pink-dark)}

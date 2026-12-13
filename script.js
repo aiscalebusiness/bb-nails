@@ -97,4 +97,29 @@ $('bookingForm').addEventListener('submit', (e) => {
   window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
 });
 
+// ── Share buttons ─────────────────────────────────────────
+const SHARE_TEXT = 'BB Nails: Gel-X nails by Bailey, $35 full set, mobile on the Northern Beaches 💅';
+const shareUrl = () => location.href.split('#')[0];
+const enc = encodeURIComponent;
+const NETS = {
+  whatsapp: () => `https://wa.me/?text=${enc(SHARE_TEXT + ' ' + shareUrl())}`,
+  facebook: () => `https://www.facebook.com/sharer/sharer.php?u=${enc(shareUrl())}`,
+  x: () => `https://twitter.com/intent/tweet?text=${enc(SHARE_TEXT)}&url=${enc(shareUrl())}`
+};
+document.querySelectorAll('#shareRow a[data-net]').forEach((a) => {
+  a.href = NETS[a.dataset.net]();
+});
+document.querySelector('#shareRow [data-net="instagram"]').addEventListener('click', async () => {
+  const note = $('shareNote');
+  const show = (t) => { note.hidden = false; note.textContent = t; };
+  // Instagram has no web share link, so use the phone's share sheet when there is one.
+  if (navigator.share) {
+    try { await navigator.share({ title: 'BB Nails', text: SHARE_TEXT, url: shareUrl() }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(shareUrl()); show('Link copied. Paste it into your Instagram story, post or DM.'); }
+  catch (e) { show('Copy this link to share on Instagram: ' + shareUrl()); }
+  window.open('https://www.instagram.com/', '_blank', 'noopener');
+});
+
 update();
