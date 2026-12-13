@@ -67,6 +67,27 @@
       <p class="summary">Essentially, it's a complete artificial soft gel nail attached to the natural nail using a gel adhesive, cured under a lamp and then decorated.</p>
     </section>
 
+    <section class="booking" id="book-form">
+      <h2>Book your set</h2>
+      <p class="sub">Fill this in and it opens WhatsApp with your details ready to send to Bailey.</p>
+      <form id="bookingForm" novalidate>
+        <label>Your name
+          <input type="text" name="name" autocomplete="name" required placeholder="Jane Smith">
+        </label>
+        <label>Phone number
+          <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required placeholder="04xx xxx xxx">
+        </label>
+        <label>Email address
+          <input type="email" name="email" autocomplete="email" required placeholder="jane@example.com">
+        </label>
+        <label>What would you like?
+          <select name="look" id="lookSelect" required></select>
+        </label>
+        <p class="err" id="formErr" role="alert" hidden></p>
+        <button class="btn" type="submit">Send booking on WhatsApp</button>
+      </form>
+    </section>
+
     <section class="book">
       <div class="book-card">
         <img src="images/n0.jpg" alt="Friends showing their nails" loading="lazy">

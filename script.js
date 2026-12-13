@@ -36,6 +36,8 @@ function waLink() {
 }
 
 function update() {
+  const sel = $('lookSelect');
+  if (sel) { if (picked) sel.value = picked; else if (LOOKS.includes(sel.value)) sel.value = ''; }
   document.querySelectorAll('.wa-link').forEach((a) => { a.href = waLink(); });
   $('ctaTitle').textContent = picked ? `Book "${picked}"` : 'Book with Bailey';
   $('ctaSub').textContent = picked ? 'Your pick gets added to the message' : '$35 · I come to you on the Northern Beaches';
@@ -65,6 +67,34 @@ STEPS.forEach((t, i) => {
   d.innerHTML = `<b>${i + 1}</b><span></span>`;
   d.lastChild.textContent = t;
   $('steps').appendChild(d);
+});
+
+// ── Booking form ──────────────────────────────────────────
+const sel = $('lookSelect');
+sel.innerHTML = '<option value="">Choose a look…</option>' +
+  LOOKS.map((l) => `<option>${l}</option>`).join('') +
+  '<option>Something custom (I\'ll send an inspo pic)</option>';
+sel.addEventListener('change', () => { picked = LOOKS.includes(sel.value) ? sel.value : null; update(); });
+
+$('bookingForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.target, err = $('formErr');
+  const v = (n) => f.elements[n].value.trim();
+  const bad = [];
+  if (v('name').length < 2) bad.push('name');
+  if (v('phone').replace(/\D/g, '').length < 8) bad.push('phone');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) bad.push('email');
+  if (!v('look')) bad.push('look');
+  ['name', 'phone', 'email', 'look'].forEach((n) => f.elements[n].classList.toggle('bad', bad.includes(n)));
+  if (bad.length) {
+    err.hidden = false;
+    err.textContent = 'Please check: ' + bad.map((b) => ({ name: 'your name', phone: 'a phone number', email: 'a valid email', look: 'the look you want' }[b])).join(', ') + '.';
+    f.elements[bad[0]].focus();
+    return;
+  }
+  err.hidden = true;
+  const msg = `Hi Bailey! I'd like to book Gel-X nails 💅\n\nName: ${v('name')}\nPhone: ${v('phone')}\nEmail: ${v('email')}\nLook: ${v('look')}\n\nWhen are you free?`;
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
 });
 
 update();
