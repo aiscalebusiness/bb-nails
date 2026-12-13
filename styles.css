@@ -1,0 +1,93 @@
+*{box-sizing:border-box}
+:root{--pink:#E2185B;--pink-dark:#B80F47;--blush:#FFE1EA;--cream:#FFF6F2;--ink:#2A1520;--muted:#5C3A48;--soft:#8A6170;--gold:#F8C04F;--wa:#25D366}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F9E4EA;font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--pink);text-decoration:none}a:hover{color:var(--pink-dark)}
+img{max-width:100%}
+h1,h2{font-weight:400;margin:0}
+.page{font-family:inherit;background:var(--cream);min-height:100vh;max-width:480px;margin:0 auto;position:relative;padding-bottom:110px;overflow:hidden}
+@media(min-width:520px){.page{box-shadow:0 0 60px rgba(226,24,91,.12)}}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;position:sticky;top:0;z-index:5;background:rgba(255,246,242,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.logo-sm{width:64px;height:64px;object-fit:cover;border-radius:18px;mix-blend-mode:multiply}
+.pill-dark{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--cream);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px}
+.pill-dark:hover{color:var(--cream);background:#44212f}
+.dot{width:8px;height:8px;border-radius:50%;background:#3DDC84}
+
+.hero{padding:12px 20px 8px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--blush);color:var(--pink-dark);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px}
+.hero h1{font-family:'Grand Hotel',cursive;font-size:64px;line-height:.95;margin:16px 0 10px;color:var(--pink);letter-spacing:-.5px;text-wrap:balance}
+.lead{font-size:17px;line-height:1.45;margin:0 0 20px;color:var(--muted);text-wrap:pretty}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:10px;align-items:end}
+.hero-side{display:grid;gap:10px}
+.arch{overflow:hidden;background:#F6D7DF}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.arch.tall{aspect-ratio:3/4.4;border-radius:999px 999px 28px 28px;transform:rotate(-2deg)}
+.arch.small{aspect-ratio:1/1.05;border-radius:999px 999px 24px 24px;transform:rotate(3deg)}
+.stat{background:var(--gold);border-radius:24px;padding:14px 14px 16px;transform:rotate(-1.5deg)}
+.stat strong{display:block;font-weight:800;font-size:26px;line-height:1}
+.stat span{display:block;font-size:13px;font-weight:600;margin-top:4px}
+
+.info{padding:32px 20px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.price{background:var(--pink);color:#fff;border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.price strong{font-weight:800;font-size:44px;line-height:1}
+.price span{font-size:13px;font-weight:600;margin-top:4px}
+.area{background:#fff;border-radius:28px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.area small{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--pink);font-weight:600}
+.area strong{font-weight:800;font-size:18px;line-height:1.2}
+.avail{grid-column:1/-1;background:var(--blush);border-radius:28px;padding:16px 18px;display:grid;gap:10px}
+.avail>div{display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.35}
+.bullet{flex:0 0 10px;height:10px;border-radius:50%}
+.bullet.wa{background:var(--wa)}.bullet.gold{background:var(--gold)}
+
+.gallery{padding:40px 0 8px}
+.gallery-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 20px;gap:12px}
+.gallery h2{font-family:'Grand Hotel',cursive;font-size:42px}
+.hint{font-size:13px;color:var(--soft);font-weight:600}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 20px 8px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.look{flex:0 0 46%;scroll-snap-align:start;border:none;background:none;padding:0;text-align:left;cursor:pointer;font-family:inherit;color:inherit}
+.look .frame{aspect-ratio:3/4.2;border-radius:999px 999px 22px 22px;overflow:hidden;background:#F6D7DF;outline:3px solid transparent;outline-offset:3px;transition:outline-color .15s}
+.look img{width:100%;height:100%;object-fit:cover;display:block}
+.look[aria-pressed="true"] .frame{outline-color:var(--pink)}
+.look:focus-visible .frame{outline-color:var(--ink)}
+.look .meta{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:6px}
+.look .name{font-weight:600;font-size:15px}
+.look .tick{font-size:12px;font-weight:800;color:var(--pink)}
+
+.gelx{margin:36px 16px 0;background:var(--ink);color:var(--cream);border-radius:32px;padding:28px 22px}
+.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#F7A86B;font-weight:600}
+.gelx h2{font-family:'Grand Hotel',cursive;font-size:46px;margin:6px 0 12px;color:#FF6F9A}
+.gelx p{font-size:16px;line-height:1.5;margin:0 0 22px;color:#F3DCE3;text-wrap:pretty}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:rgba(255,246,242,.1);border:1px solid rgba(255,246,242,.2);border-radius:999px;padding:8px 14px;font-size:14px;line-height:1.3}
+
+.process{padding:40px 20px 0}
+.process h2{font-family:'Grand Hotel',cursive;font-size:42px;margin:0 0 14px}
+.steps{display:grid;gap:8px}
+.step{display:flex;gap:14px;align-items:center;background:#fff;border-radius:20px;padding:12px 14px;font-size:15px;line-height:1.35}
+.step b{flex:0 0 34px;height:34px;border-radius:50%;background:var(--blush);color:var(--pink);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.summary{font-size:15px;line-height:1.5;margin:16px 4px 0;color:var(--muted);font-weight:600;text-wrap:pretty}
+
+.book{padding:44px 20px 0}
+.book-card{border-radius:32px;overflow:hidden;position:relative;aspect-ratio:4/5;background:#F6D7DF}
+.book-card>img{width:100%;height:100%;object-fit:cover;display:block}
+.book-box{position:absolute;inset:auto 12px 12px 12px;background:var(--cream);border-radius:24px;padding:18px}
+.book-box h2{font-family:'Grand Hotel',cursive;font-size:36px;color:var(--pink)}
+.book-box p{font-size:15px;line-height:1.45;margin:4px 0 14px;color:var(--muted)}
+.btn{display:flex;justify-content:center;background:var(--pink);color:#fff;border-radius:999px;padding:14px;font-weight:600;font-size:16px}
+.btn:hover{background:var(--pink-dark);color:#fff}
+
+footer{padding:36px 20px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--soft);font-size:13px;text-align:center}
+footer img{width:110px;height:auto;mix-blend-mode:multiply}
+
+.sticky{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:calc(100% - 28px);max-width:452px;z-index:10}
+.sticky-link{display:flex;align-items:center;gap:12px;background:var(--wa);color:#0B2E1A;border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 10px 30px rgba(37,211,102,.35)}
+.sticky-link:hover{color:#0B2E1A;filter:brightness(1.04)}
+.sticky-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.sticky-text b{font-weight:800;font-size:16px}
+.sticky-text small{font-size:12px;font-weight:600;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky-btn{background:#0B2E1A;color:#fff;border-radius:999px;padding:12px 18px;font-weight:600;font-size:14px;white-space:nowrap}
+
+@media(max-width:360px){.hero h1{font-size:54px}.sticky-btn{padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.look .frame{transition:none}}
