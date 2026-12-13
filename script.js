@@ -122,4 +122,10 @@ document.querySelector('#shareRow [data-net="instagram"]').addEventListener('cli
   window.open('https://www.instagram.com/', '_blank', 'noopener');
 });
 
+// Show the small header logo once the big hero logo has scrolled away.
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => $('logoSm').classList.toggle('show', !e.isIntersecting), { threshold: 0.05 })
+    .observe($('logoHero'));
+} else { $('logoSm').classList.add('show'); }
+
 update();
