@@ -1,0 +1,13 @@
+run = "python3 -m http.server 8000"
+entrypoint = "index.html"
+
+[nix]
+channel = "stable-24_05"
+
+[deployment]
+deploymentTarget = "static"
+publicDir = "."
+
+[[ports]]
+localPort = 8000
+externalPort = 80
